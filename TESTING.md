@@ -15,3 +15,7 @@
 Reproduce: `npm ci`, `npx playwright install chromium`, start `python3 -m http.server 4187`, then `npm test`. Optional remote-dependency check: `node tools/live-check.mjs`. Screenshots/reports are generated into ignored `test-results/`.
 
 Limitations: no physical mid-range phone, Safari or Firefox measurements; no production Lighthouse baseline. Audio, CORS and WebGL depend on browser/platform support and network. Lyrics demo uses original prompts rather than real lyrics; pointer-following gorilla is a 2.5D illustration. Commercial music approval remains outside this prototype.
+
+## Additional gallery effects checks
+
+Desktop 1440px and mobile 390px: all 12 quick-preview controls rendered; embedded vinyl loaded; dialog closed with Escape and the close button; iframe was removed and focus returned to the opener. Surprise picker and filtered quick-preview controls passed. Emulating reduced motion switched Effects off. No page errors or outer-page horizontal overflow. Mobile pop-up screenshot visually reviewed.

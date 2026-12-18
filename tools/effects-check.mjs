@@ -1,0 +1,31 @@
+import {chromium} from '@playwright/test';
+import assert from 'node:assert/strict';
+const browser=await chromium.launch();
+for(const width of [1440,390]){
+ const page=await browser.newPage({viewport:{width,height:900}}),errors=[];
+ page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('http://localhost:4187/');
+ await page.locator('.quick-preview').first().waitFor();
+ assert.equal(await page.locator('.quick-preview').count(),12);
+ await page.getByRole('button',{name:'Quick preview: After hours',exact:true}).click();
+ await page.locator('dialog[open] iframe').waitFor();
+ const frame=page.frameLocator('dialog iframe');
+ await frame.getByRole('button',{name:'Explore in 3D'}).waitFor();
+ assert.ok(await frame.locator('body').evaluate(n=>n.classList.contains('embed-view')));
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ await page.screenshot({path:`test-results/popup-${width}.png`});
+ await page.keyboard.press('Escape');
+ assert.equal(await page.locator('dialog[open]').count(),0);
+ await page.locator('dialog iframe').waitFor({state:'detached'});
+ assert.match(await page.locator(':focus').getAttribute('aria-label'),/After hours/);
+ await page.getByRole('button',{name:'Surprise me'}).click();
+ await page.locator('dialog[open]').waitFor();
+ await page.getByRole('button',{name:'Close preview'}).click();
+ await page.getByRole('button',{name:'Audio',exact:true}).click();
+ assert.equal(await page.locator('.quick-preview').count(),2);
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.waitForFunction(()=>document.querySelector('#effects-toggle').getAttribute('aria-pressed')==='false');
+ assert.deepEqual(errors,[]);
+ await page.close();
+}
+await browser.close();console.log('Pop-ups, focus return, Escape, iframe cleanup, filtering and reduced motion passed at desktop and mobile widths.');

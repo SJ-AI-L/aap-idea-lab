@@ -38,3 +38,9 @@ Start the local server first. Test dependencies are development-only. Automated 
 All local art is original procedural SVG/Canvas; code and original art are MIT. No existing Aap site source, logo file, imagery or song files were copied. Three.js is MIT. Apple preview URLs are remotely streamed evaluation references; this repository does not grant music rights. Replace them with approved same-origin audio and approved final brand assets before commercial integration. Timed captions are original demo copy, not transcribed lyrics. No analytics, accounts, API keys or tracking.
 
 Audio pauses when the tab is hidden. Sticky playback persists across sections, not full page navigations. Reduced motion stops ongoing visual animation. Mobile limits canvas density and uses a flat record until 3D is explicitly requested. Preview availability and CORS depend on Apple. Repository is kept private by default while these are exploratory brand concepts.
+
+## Gallery effects
+
+The optional `assets/effects.js` layer adds hero entrances, orbit motion, pointer parallax, scroll reveals, card tilt, hover animation, click sparks and a reading progress line. Effects can be switched off from the hero and respect reduced motion; continuous orbit effects are disabled on phones. Each experiment has a Quick play modal and the hero has a Surprise me picker. Pop-ups use a native modal dialog with Escape, focus return and iframe removal on close to stop preview audio. The embedded demos stay independently usable as full pages.
+
+Run `node tools/effects-check.mjs` with the local server running to check pop-ups on desktop and mobile.

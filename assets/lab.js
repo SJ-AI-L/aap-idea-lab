@@ -1,3 +1,4 @@
+if(new URLSearchParams(location.search).has('embed')) document.body.classList.add('embed-view');
 const stage=document.querySelector('#stage'),status=document.querySelector('#status');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let tracks=[],audio,ctx,analyser,source,playingTrack=-1;
