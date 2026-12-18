@@ -19,3 +19,7 @@ Limitations: no physical mid-range phone, Safari or Firefox measurements; no pro
 ## Additional gallery effects checks
 
 Desktop 1440px and mobile 390px: all 12 quick-preview controls rendered; embedded vinyl loaded; dialog closed with Escape and the close button; iframe was removed and focus returned to the opener. Surprise picker and filtered quick-preview controls passed. Emulating reduced motion switched Effects off. No page errors or outer-page horizontal overflow. Mobile pop-up screenshot visually reviewed.
+
+## Studio design refinement
+
+All 24 desktop/mobile experiment checks and the gallery popup suite passed after the visual refinement. Additional gallery layouts checked at 360, 390, 768 and 1440px: no horizontal overflow; artwork loaded successfully. Desktop collection and mobile page screenshots visually reviewed. Original gorilla asset preserved; no external production site or catalogue data changed. SVG artwork is local and requires no image CDN.

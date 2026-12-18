@@ -33,7 +33,7 @@ reduced.addEventListener('change', sync);
 toolbar.querySelector('#effects-toggle').onclick = () => { enabled = !enabled; sync(); };
 function burst(x, y) {
   if (!enabled || reduced.matches) return;
-  const count = fine.matches ? 14 : 7;
+  const count = fine.matches ? 5 : 0;
   for (let i = 0; i < count; i++) {
     const dot = document.createElement('i');
     dot.className = 'spark';
@@ -65,7 +65,7 @@ async function openPreview(slug, trigger) {
   if (!item || dialog.open) return;
   returnFocus = trigger;
   dialog.querySelector('#popup-title').textContent = item.title;
-  dialog.querySelector('.popup-description').textContent = `${item.description} / ${item.difficulty} to add`;
+  dialog.querySelector('.popup-description').textContent = item.description;
   dialog.querySelector('.popup-link').href = `/experiments/${slug}/`;
   const frame = document.createElement('iframe');
   frame.title = `${item.title} interactive preview`;
@@ -96,7 +96,7 @@ function decorate() {
     const b = document.createElement('button');
     b.className = 'quick-preview';
     const title = card.querySelector('h3').textContent;
-    b.textContent = 'Quick play ↗';
+    b.textContent = 'Preview study ↗';
     b.setAttribute('aria-label', `Quick preview: ${title}`);
     b.onclick = e => openPreview(new URL(card.href).pathname.split('/')[2], e.currentTarget);
     unit.append(b);
@@ -105,7 +105,7 @@ function decorate() {
     card.addEventListener('pointermove', e => {
       if (!enabled || !fine.matches || e.pointerType === 'touch') return;
       const r = thumb.getBoundingClientRect();
-      thumb.style.transform = `perspective(800px) rotateX(${((e.clientY-r.top)/r.height-.5)*-8}deg) rotateY(${((e.clientX-r.left)/r.width-.5)*8}deg)`;
+      thumb.style.setProperty('--pointer-x', `${(e.clientX-r.left)/r.width*100}%`);
     });
     card.addEventListener('pointerleave', () => thumb.style.transform = '');
   }

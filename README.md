@@ -41,6 +41,10 @@ Audio pauses when the tab is hidden. Sticky playback persists across sections, n
 
 ## Gallery effects
 
-The optional `assets/effects.js` layer adds hero entrances, orbit motion, pointer parallax, scroll reveals, card tilt, hover animation, click sparks and a reading progress line. Effects can be switched off from the hero and respect reduced motion; continuous orbit effects are disabled on phones. Each experiment has a Quick play modal and the hero has a Surprise me picker. Pop-ups use a native modal dialog with Escape, focus return and iframe removal on close to stop preview audio. The embedded demos stay independently usable as full pages.
+The optional `assets/effects.js` layer adds hero entrances, orbit motion, pointer parallax, scroll reveals, card hover depth, hover animation, click sparks and a reading progress line. Effects can be switched off from the hero and respect reduced motion; continuous orbit effects are disabled on phones. Each experiment has a Quick play modal and the hero has a Surprise me picker. Pop-ups use a native modal dialog with Escape, focus return and iframe removal on close to stop preview audio. The embedded demos stay independently usable as full pages.
 
 Run `node tools/effects-check.mjs` with the local server running to check pop-ups on desktop and mobile.
+
+## Studio visual direction
+
+The refined gallery uses a dark editorial system in `assets/studio.css`, with twelve original SVG study artworks under `assets/artwork/` (MIT). Compact card metadata, integrated preview actions, and matching standalone/modal styling keep the collection consistent. Original `assets/gorilla.svg` is preserved; all twelve experiment routes, streaming data, preview controls, export and synthesis remain available. This is still a concept lab, not final approved Aap branding.
