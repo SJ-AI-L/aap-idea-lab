@@ -1,0 +1,17 @@
+# Browser verification
+
+18 December 2026, Chromium headless on macOS.
+
+- All 12 experiment pages rendered at 1440×1000 and 390×844 with no horizontal overflow or JavaScript page errors.
+- Gallery displayed 12 cards; Audio filter displayed 2; All restored the collection.
+- Presence slider changed perspective; JSON release rendered the expected title.
+- Poster customisation and PNG download succeeded on both viewport sizes.
+- Drum pad click and keyboard 4 triggered the expected synthesised voices.
+- Exclusive preview buttons and reduced-motion vinyl behaviour passed deterministic media-control checks (play/pause stubbed for this portion).
+- Separate live network check loaded actual Three.js WebGL vinyl successfully and started Wikkelwurm from Apple's remote preview, activating the Web Audio analyser. This does not guarantee future CDN or preview availability.
+- Desktop and mobile gallery screenshots visually reviewed. Original artwork, spacing, card grid, filters and typography checked.
+- No local production asset exceeds 2 MB. No audio or model files are bundled.
+
+Reproduce: `npm ci`, `npx playwright install chromium`, start `python3 -m http.server 4187`, then `npm test`. Optional remote-dependency check: `node tools/live-check.mjs`. Screenshots/reports are generated into ignored `test-results/`.
+
+Limitations: no physical mid-range phone, Safari or Firefox measurements; no production Lighthouse baseline. Audio, CORS and WebGL depend on browser/platform support and network. Lyrics demo uses original prompts rather than real lyrics; pointer-following gorilla is a 2.5D illustration. Commercial music approval remains outside this prototype.
