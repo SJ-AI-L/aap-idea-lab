@@ -45,3 +45,7 @@ Inspected the actual open in-app browser at 701×828. Its document had the refer
 ## Layout preference restored
 
 Restored the larger two-column gallery at normal page scale while retaining all 12 reference artwork regions and the neon design. Verified two columns at 1440px and 701px, one at 390px, no overflow, no old thumbnail images, and no desktop-canvas scaling. Reloaded and inspected the user's existing in-app tab at 701px: two 318px columns, reference artwork loaded, normal-size hero and controls.
+
+## Matching pop-up and experiment design
+
+All 24 desktop/mobile demo checks passed after adding the shared study theme. The existing pop-up/Escape/focus/export/pad/media-control checks passed. An additional 24 embedded-route checks at 701px and 390px found no horizontal overflow or duplicate companion panels. All 12 live pop-ups were opened and closed at both widths; iframe heights expanded to contain their content and dialog widths remained within the viewport. The network-dependent check loaded Three.js successfully and played the real Wikkelwurm preview through the analyser. Visually inspected desktop vinyl and phone track-card/beat-pad pages, then verified the styled vinyl pop-up and full standalone page in the user’s actual 701px in-app browser. The gallery retains the selected two-column layout.

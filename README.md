@@ -64,3 +64,7 @@ The final dashboard follows the supplied Neon Gorilla Music Lab Dashboard refere
 ## Preview consistency
 
 Use `npm start` or `python3 tools/serve.py` for development. The server sends no-store headers, and all local asset URLs carry a release version so an already-open browser cannot mix an older gallery module with newer HTML/CSS. Run `python3 tools/version-assets.py <release-id>` after changing shared assets. The current user-selected layout uses larger two-column cards at normal page scale, with one column on small phones. The supplied reference artwork and neon styling are retained. Dialogs remain sized to the actual viewport.
+
+## Matching study pages and pop-ups
+
+`assets/studies.css` and `assets/study-theme.js` apply the gallery’s visual language to all twelve standalone studies and embedded previews. The live stage uses illuminated edges, matching controls and typography, with a reference-art companion card on full pages. Record/tonearm styling, track audition cards, beat pads, captions, poster and portrait controls are themed without replacing their functionality. Embedded studies report their content height to the same-origin parent; the outer dialog scrolls so controls do not get clipped. Close/Escape still destroys the iframe to stop playback and restores focus.

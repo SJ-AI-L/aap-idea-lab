@@ -60,12 +60,14 @@ dialog.addEventListener('close', () => {
   returnFocus?.focus();
 });
 async function openPreview(slug, trigger) {
-  const items = await fetch('/data/experiments.json?v=20261223-two-column-look').then(r => r.json());
+  const items = await fetch('/data/experiments.json?v=20261223-study-theme-4').then(r => r.json());
   const item = items.find(x => x.slug === slug);
   if (!item || dialog.open) return;
   returnFocus = trigger;
   dialog.querySelector('#popup-title').textContent = item.title;
   dialog.querySelector('.popup-description').textContent = item.description;
+  dialog.querySelector('.dialog-top .eyebrow').textContent = `${item.category.toUpperCase()} / ${item.difficulty.toUpperCase()} TO ADD`;
+  dialog.dataset.study = slug;
   dialog.querySelector('.popup-link').href = `/experiments/${slug}/`;
   const frame = document.createElement('iframe');
   frame.title = `${item.title} interactive preview`;
@@ -77,7 +79,7 @@ async function openPreview(slug, trigger) {
 }
 toolbar.querySelector('#surprise').onclick = async e => {
   const trigger = e.currentTarget;
-  const items = await fetch('/data/experiments.json?v=20261223-two-column-look').then(r => r.json());
+  const items = await fetch('/data/experiments.json?v=20261223-study-theme-4').then(r => r.json());
   openPreview(items[Math.floor(Math.random()*items.length)].slug, trigger);
 };
 const observer = new IntersectionObserver(entries => {
@@ -130,3 +132,12 @@ hero.addEventListener('pointermove', e => {
   hero.style.setProperty('--look-y', `${((e.clientY-r.top)/r.height-.5)*12}px`);
 });
 hero.addEventListener('pointerleave', () => {hero.style.setProperty('--look-x','0px');hero.style.setProperty('--look-y','0px');});
+
+// Keep every preview control visible; the outer dialog owns vertical scrolling.
+addEventListener('message',event=>{
+  const frame=dialog.querySelector('iframe');
+  if(event.origin!==location.origin||!frame||event.source!==frame.contentWindow)return;
+  if(event.data?.type!=='aap-study-height')return;
+  const height=Number(event.data.height);
+  if(Number.isFinite(height)&&height>0&&height<6000)frame.style.height=`${Math.max(240,height)}px`;
+});

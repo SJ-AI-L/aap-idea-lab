@@ -1,5 +1,5 @@
-import {referenceArtwork,referenceRatio} from './reference-art.js?v=20261223-two-column-look';
-const items = await fetch('/data/experiments.json?v=20261223-two-column-look').then(r => r.json());
+import {referenceArtwork,referenceRatio} from './reference-art.js?v=20261223-study-theme-4';
+const items = await fetch('/data/experiments.json?v=20261223-study-theme-4').then(r => r.json());
 const filters = document.querySelector('.filters');
 const gallery = document.querySelector('#gallery');
 function render(category) {
