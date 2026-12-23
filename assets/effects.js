@@ -60,7 +60,7 @@ dialog.addEventListener('close', () => {
   returnFocus?.focus();
 });
 async function openPreview(slug, trigger) {
-  const items = await fetch('/data/experiments.json?v=20261223-visible-fix-5').then(r => r.json());
+  const items = await fetch('/data/experiments.json?v=20261223-two-column-look').then(r => r.json());
   const item = items.find(x => x.slug === slug);
   if (!item || dialog.open) return;
   returnFocus = trigger;
@@ -77,7 +77,7 @@ async function openPreview(slug, trigger) {
 }
 toolbar.querySelector('#surprise').onclick = async e => {
   const trigger = e.currentTarget;
-  const items = await fetch('/data/experiments.json?v=20261223-visible-fix-5').then(r => r.json());
+  const items = await fetch('/data/experiments.json?v=20261223-two-column-look').then(r => r.json());
   openPreview(items[Math.floor(Math.random()*items.length)].slug, trigger);
 };
 const observer = new IntersectionObserver(entries => {

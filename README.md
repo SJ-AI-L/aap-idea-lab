@@ -63,4 +63,4 @@ The final dashboard follows the supplied Neon Gorilla Music Lab Dashboard refere
 
 ## Preview consistency
 
-Use `npm start` or `python3 tools/serve.py` for development. The server sends no-store headers, and all local asset URLs carry a release version so an already-open browser cannot mix an older gallery module with newer HTML/CSS. Run `python3 tools/version-assets.py <release-id>` after changing shared assets. In desktop panels at least 640px wide, the reference composition scales uniformly from its 1154px design width, retaining four study columns. Smaller phones use the stacked layout. Dialogs remain sized to the actual viewport.
+Use `npm start` or `python3 tools/serve.py` for development. The server sends no-store headers, and all local asset URLs carry a release version so an already-open browser cannot mix an older gallery module with newer HTML/CSS. Run `python3 tools/version-assets.py <release-id>` after changing shared assets. The current user-selected layout uses larger two-column cards at normal page scale, with one column on small phones. The supplied reference artwork and neon styling are retained. Dialogs remain sized to the actual viewport.

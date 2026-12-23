@@ -41,3 +41,7 @@ Verified at 1154, 1440, 768, 390 and 360px: artwork/font loading, no page overfl
 ## Visible-browser mismatch correction
 
 Inspected the actual open in-app browser at 701×828. Its document had the reference-match HTML but a cached gallery module still emitted the old `/assets/artwork/` images; the viewport also triggered two-column tablet styling. Added versioned local dependencies, a no-store preview server, and a uniform desktop-panel fit. After a same-tab reload/navigation, verified 12 reference SVG artwork regions, zero old thumbnail images, four columns, and a rendered page height of approximately 825px in the 828px panel. Visually inspected the actual browser screenshot and opened/closed the live vinyl popup there. All 24 desktop/mobile demo checks and the popup suite passed after the changes.
+
+## Layout preference restored
+
+Restored the larger two-column gallery at normal page scale while retaining all 12 reference artwork regions and the neon design. Verified two columns at 1440px and 701px, one at 390px, no overflow, no old thumbnail images, and no desktop-canvas scaling. Reloaded and inspected the user's existing in-app tab at 701px: two 318px columns, reference artwork loaded, normal-size hero and controls.
