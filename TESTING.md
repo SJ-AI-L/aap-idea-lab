@@ -27,3 +27,7 @@ All 24 desktop/mobile experiment checks and the gallery popup suite passed after
 ## Neon reference implementation — 23 December 2026
 
 All 24 desktop/mobile experiment checks passed. The modal suite passed at desktop and mobile sizes, including Escape, focus return, iframe cleanup, filtering and reduced motion. Additional visual layouts checked at 1440, 1154, 900, 768, 390 and 360px: expected four/two/one-column layout, all artwork loaded, no horizontal overflow. Screenshot comparisons used the supplied reference designs; this is a coded interpretation, not a flattened reference screenshot. Original artist catalogue data and base gorilla asset remain unchanged.
+
+## Single-reference dashboard refinement
+
+Compared a rendered 1154×1363 screenshot against the selected dashboard reference. Study grid begins at approximately y334; twelve studies form three desktop rows. Verified 1154, 1440, 768, 390 and 360px layouts, artwork decoding, no horizontal overflow, searchable results, empty search, Escape dismissal and focus return, and About opening/closing. All 24 existing demo checks and the popup suite passed. Category-filter checks now open Collection before selecting a category.

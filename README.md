@@ -52,3 +52,7 @@ The refined gallery uses a dark editorial system in `assets/studio.css`, with tw
 ## Neon reference styling
 
 The selected neon design lives in `assets/neon.css`: black-green surfaces, soft illuminated borders, wave contours, and four desktop columns, two at tablet widths, one on small phones. `assets/neon-waves.svg` and `assets/gorilla-neon.svg` are original local SVG presentation assets (MIT); the original gorilla master is preserved. Navigation links go to working page sections; decorative account/search/notification controls from the references were not added. All study previews retain the existing audio and interactive demos.
+
+## Dashboard reference match
+
+The final dashboard follows the supplied Neon Gorilla Music Lab Dashboard reference: compact header, 288px hero region, four study columns on desktop, and three rows of illuminated cards. Collection reveals the category filters; Search finds studies by name, category, description or slug. The bell opens the existing field notes and the A avatar opens an About dialog. Both search and About support Escape and return focus. The long editorial closing section is hidden in this dashboard presentation.

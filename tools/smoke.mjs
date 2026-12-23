@@ -10,7 +10,7 @@ for(const viewport of [{width:1440,height:1000},{width:390,height:844}]){
  const context=await browser.newContext({viewport});const page=await context.newPage();
  page.on('pageerror',e=>errors.push(e.message));
  await page.goto(root);await page.locator('.card').first().waitFor();assert.equal(await page.locator('.card').count(),12);
- await page.getByRole('button',{name:'Audio',exact:true}).click();assert.equal(await page.locator('.card').count(),2);
+ await page.getByRole('link',{name:'Collection',exact:true}).click();await page.getByRole('button',{name:'Audio',exact:true}).click();assert.equal(await page.locator('.card').count(),2);
  await page.getByRole('button',{name:'All',exact:true}).click();
  await page.screenshot({path:`test-results/gallery-${viewport.width}.png`,fullPage:true});
  for(const item of items){

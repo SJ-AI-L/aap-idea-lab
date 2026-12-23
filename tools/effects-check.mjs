@@ -21,7 +21,7 @@ for(const width of [1440,390]){
  await page.getByRole('button',{name:'Surprise me'}).click();
  await page.locator('dialog[open]').waitFor();
  await page.getByRole('button',{name:'Close preview'}).click();
- await page.getByRole('button',{name:'Audio',exact:true}).click();
+ await page.getByRole('link',{name:'Collection',exact:true}).click();await page.getByRole('button',{name:'Audio',exact:true}).click();
  assert.equal(await page.locator('.quick-preview').count(),2);
  await page.emulateMedia({reducedMotion:'reduce'});
  await page.waitForFunction(()=>document.querySelector('#effects-toggle').getAttribute('aria-pressed')==='false');
