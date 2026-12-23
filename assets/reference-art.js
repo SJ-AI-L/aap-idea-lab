@@ -12,6 +12,6 @@ const regions = {
 export function referenceArtwork(name, accessibleName='') {
   const region=regions[name];
   const label=accessibleName?`role="img" aria-label="${accessibleName}"`:'aria-hidden="true"';
-  return `<svg class="reference-art" viewBox="${region.join(' ')}" preserveAspectRatio="none" ${label}><image href="/assets/reference/neon-dashboard.png" x="0" y="0" width="1154" height="1363"/></svg>`;
+  return `<svg class="reference-art" viewBox="${region.join(' ')}" preserveAspectRatio="none" ${label}><image href="/assets/reference/neon-dashboard.png?v=20261223-visible-fix-5" x="0" y="0" width="1154" height="1363"/></svg>`;
 }
 export function referenceRatio(name){const r=regions[name];return `${r[2]} / ${r[3]}`;}

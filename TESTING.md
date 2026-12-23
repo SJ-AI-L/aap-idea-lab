@@ -37,3 +37,7 @@ Compared a rendered 1154×1363 screenshot against the selected dashboard referen
 The supplied reference image now supplies the decorative gorilla and all twelve study-art regions through SVG viewports. No source pixels were retouched. The live title, metadata, preview buttons, search, dialogs and experiments remain HTML/JavaScript. The hero clip excludes screenshot header controls. Inter fonts load locally under SIL OFL.
 
 Verified at 1154, 1440, 768, 390 and 360px: artwork/font loading, no page overflow, no card text/action overlap, search results and Escape/focus return. Desktop and phone renders visually inspected. All 24 demo checks and the popup suite passed, including the perspective control after switching its image to the reference gorilla.
+
+## Visible-browser mismatch correction
+
+Inspected the actual open in-app browser at 701×828. Its document had the reference-match HTML but a cached gallery module still emitted the old `/assets/artwork/` images; the viewport also triggered two-column tablet styling. Added versioned local dependencies, a no-store preview server, and a uniform desktop-panel fit. After a same-tab reload/navigation, verified 12 reference SVG artwork regions, zero old thumbnail images, four columns, and a rendered page height of approximately 825px in the 828px panel. Visually inspected the actual browser screenshot and opened/closed the live vinyl popup there. All 24 desktop/mobile demo checks and the popup suite passed after the changes.

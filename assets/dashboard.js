@@ -13,7 +13,7 @@ function render(){
  if(!matches.length){const empty=document.createElement('p');empty.textContent='No studies found. Try another word.';results.append(empty);return;}
  for(const item of matches){const link=document.createElement('a');link.href=`/experiments/${item.slug}/`;const title=document.createElement('strong');title.textContent=item.title;const category=document.createElement('span');category.textContent=item.category+' ↗';link.append(title,category);results.append(link);}
 }
-trigger.onclick=async()=>{if(!studies.length){try{studies=await fetch('/data/experiments.json').then(r=>r.json());}catch{studies=[];}}input.value='';render();search.showModal();input.focus();};
+trigger.onclick=async()=>{if(!studies.length){try{studies=await fetch('/data/experiments.json?v=20261223-visible-fix-5').then(r=>r.json());}catch{studies=[];}}input.value='';render();search.showModal();input.focus();};
 input.oninput=render;
 search.querySelector('button').onclick=()=>search.close();
 search.addEventListener('close',()=>trigger.focus());

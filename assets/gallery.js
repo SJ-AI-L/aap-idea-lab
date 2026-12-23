@@ -1,5 +1,5 @@
-import {referenceArtwork,referenceRatio} from './reference-art.js';
-const items = await fetch('/data/experiments.json').then(r => r.json());
+import {referenceArtwork,referenceRatio} from './reference-art.js?v=20261223-visible-fix-5';
+const items = await fetch('/data/experiments.json?v=20261223-visible-fix-5').then(r => r.json());
 const filters = document.querySelector('.filters');
 const gallery = document.querySelector('#gallery');
 function render(category) {

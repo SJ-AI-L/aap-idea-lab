@@ -1,0 +1,44 @@
+/* Keep the selected desktop composition intact in narrow desktop preview panels.
+   Small phones retain the readable, stacked layout. Scaling is page-local. */
+.reference-match.reference-canvas{width:1154px;zoom:var(--reference-scale,1);margin:0;background:#0c120e}
+.reference-match.reference-canvas header{height:46px;padding:0 60px;max-width:none;gap:20px}
+.reference-match.reference-canvas header .wordmark{font-size:33px;gap:20px}
+.reference-match.reference-canvas nav{display:flex;margin-left:56px;margin-right:auto;gap:10px}
+.reference-match.reference-canvas nav a,.reference-match.reference-canvas nav a:first-child,.reference-match.reference-canvas nav a:nth-child(3),.reference-match.reference-canvas nav a:last-child{display:flex;min-height:30px;font-size:12px;padding:0 16px}
+.reference-match.reference-canvas .header-utilities{display:flex;gap:22px}
+.reference-match.reference-canvas .header-utilities .notes-link,.reference-match.reference-canvas .header-utilities .about-avatar{display:grid}
+.reference-match.reference-canvas .header-utilities button{width:24px;min-width:24px;height:32px;min-height:32px}
+.reference-match.reference-canvas .hero{display:block;width:1154px;max-width:none;min-height:288px;padding:26px 54px 20px;gap:0;margin:0;overflow:visible}
+.reference-match.reference-canvas .hero-copy{width:60%;padding:0;position:relative;z-index:2}
+.reference-match.reference-canvas h1{font-size:60px;line-height:.9;letter-spacing:-3px;margin:0 0 12px;font-weight:500}
+.reference-match.reference-canvas .intro{font-size:13px;line-height:1.55;max-width:440px;margin-bottom:16px}
+.reference-match.reference-canvas .intro br{display:initial}
+.reference-match.reference-canvas .hero-actions{display:flex;flex-wrap:nowrap;align-items:center;gap:18px;margin:0 0 15px}
+.reference-match.reference-canvas .hero-actions>.button{min-height:36px;border-radius:14px;padding:10px 23px;font-size:12px;line-height:1;gap:14px;margin:0}
+.reference-match.reference-canvas .lab-tools{display:inline-flex;gap:19px;margin:0;align-items:center}
+.reference-match.reference-canvas .lab-tools button{font:10px Inter,Arial,sans-serif;min-height:33px;padding:0 4px;border:0;background:none;border-radius:0}
+.reference-match.reference-canvas .lab-tools button:first-child{border:1px solid #667b414d;border-radius:10px;padding:0 20px;background:#101710aa;box-shadow:inset 0 1px 2px #c9f58508}
+.reference-match.reference-canvas .sub{font:8px/1.3 monospace;letter-spacing:2.5px;margin:0}
+.reference-match.reference-canvas .hero-art.reference-hero{position:absolute;left:632px;right:auto;top:-44px;width:375px;max-width:none;height:319px;aspect-ratio:375/319;margin:0;border:0;pointer-events:auto}
+.reference-match.reference-canvas #experiments{width:1154px;max-width:none;padding:0 32px 35px;margin:0}
+.reference-match.reference-canvas .grid{grid-template-columns:270fr 258fr 260fr 266fr;gap:12px}
+.reference-match.reference-canvas .card-unit{border-radius:14px}
+.reference-match.reference-canvas .thumb{aspect-ratio:var(--crop-ratio)}
+.reference-match.reference-canvas .card-content{padding:8px 19px 48px;min-height:126px}
+.reference-match.reference-canvas .card-unit:nth-child(n+5):nth-child(-n+8) .card-content{min-height:116px}
+.reference-match.reference-canvas .card-unit:nth-child(n+9) .card-content{min-height:128px}
+.reference-match.reference-canvas .card-meta{font:7px Inter,Arial,sans-serif;letter-spacing:1px;flex-wrap:nowrap;gap:5px;margin:0 0 7px}
+.reference-match.reference-canvas .difficulty{font:8px Inter,Arial,sans-serif;letter-spacing:0}
+.reference-match.reference-canvas .card h3{font:500 17.5px/1.2 Inter,Arial,sans-serif;letter-spacing:-.45px;margin:0 0 6px}
+.reference-match.reference-canvas .card p{font:11px/1.4 Inter,Arial,sans-serif;max-width:100%;margin:0}
+.reference-match.reference-canvas .quick-preview{left:19px;right:auto;bottom:15px;padding:6px 13px;min-height:29px;min-width:126px;font:10px Inter,Arial,sans-serif}
+.reference-match.reference-canvas:before{width:1154px;background-size:1154px 430px;background-position:center top}
+.reference-match.reference-canvas:after{width:1154px}
+.reference-match.reference-canvas .collection-toolbar{display:flex}
+.reference-match.reference-canvas #result-count{display:block}
+.reference-match.reference-canvas .collection-toolbar .filters{flex-wrap:wrap;overflow:visible}
+.reference-match.reference-canvas .lab-dialog{zoom:calc(1 / var(--reference-scale,1));width:min(960px,94vw)}
+.reference-match.reference-canvas .search-dialog{zoom:calc(1 / var(--reference-scale,1))}
+.reference-match.reference-canvas .card-unit:nth-child(n) .card-content{padding:8px 19px 48px;min-height:126px}
+.reference-match.reference-canvas .card-unit:nth-child(n+5):nth-child(-n+8) .card-content{min-height:116px}
+.reference-match.reference-canvas .card-unit:nth-child(n+9) .card-content{min-height:128px}

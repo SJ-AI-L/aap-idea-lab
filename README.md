@@ -7,7 +7,7 @@ Twelve independent static-web experiments in sound, motion and artist presence. 
 Requires Python 3. From the repository root:
 
 ```sh
-python3 -m http.server 4198
+python3 tools/serve.py
 ```
 
 Open http://127.0.0.1:4198 . No build step, framework or production npm dependency. Serve from the origin root because modules and data use root-relative paths. Opening index.html directly via file:// will not work.
@@ -60,3 +60,7 @@ The final dashboard follows the supplied Neon Gorilla Music Lab Dashboard refere
 ## Exact reference artwork
 
 `assets/reference/neon-dashboard.png` is the supplied 1154×1363 reference, preserved without pixel edits. `assets/reference-art.js` uses SVG viewports to display just its artwork regions in responsive cards and gorilla demos. `assets/reference-match.css` matches the surrounding layout and typography. Card titles, metadata, links, search and preview controls remain live HTML; the website is not a single screenshot. The source image is fetched once and reused from browser cache. The hero has a shaped clip so source header controls are excluded. Original generated SVG studies remain in `assets/artwork/` as alternate assets.
+
+## Preview consistency
+
+Use `npm start` or `python3 tools/serve.py` for development. The server sends no-store headers, and all local asset URLs carry a release version so an already-open browser cannot mix an older gallery module with newer HTML/CSS. Run `python3 tools/version-assets.py <release-id>` after changing shared assets. In desktop panels at least 640px wide, the reference composition scales uniformly from its 1154px design width, retaining four study columns. Smaller phones use the stacked layout. Dialogs remain sized to the actual viewport.
