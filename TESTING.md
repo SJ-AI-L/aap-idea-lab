@@ -12,7 +12,7 @@
 - Desktop and mobile gallery screenshots visually reviewed. Original artwork, spacing, card grid, filters and typography checked.
 - No local production asset exceeds 2 MB. No audio or model files are bundled.
 
-Reproduce: `npm ci`, `npx playwright install chromium`, start `python3 -m http.server 4187`, then `npm test`. Optional remote-dependency check: `node tools/live-check.mjs`. Screenshots/reports are generated into ignored `test-results/`.
+Reproduce: `npm ci`, `npx playwright install chromium`, start `python3 -m http.server 4198`, then `npm test`. Optional remote-dependency check: `node tools/live-check.mjs`. Screenshots/reports are generated into ignored `test-results/`.
 
 Limitations: no physical mid-range phone, Safari or Firefox measurements; no production Lighthouse baseline. Audio, CORS and WebGL depend on browser/platform support and network. Lyrics demo uses original prompts rather than real lyrics; pointer-following gorilla is a 2.5D illustration. Commercial music approval remains outside this prototype.
 
@@ -23,3 +23,7 @@ Desktop 1440px and mobile 390px: all 12 quick-preview controls rendered; embedde
 ## Studio design refinement
 
 All 24 desktop/mobile experiment checks and the gallery popup suite passed after the visual refinement. Additional gallery layouts checked at 360, 390, 768 and 1440px: no horizontal overflow; artwork loaded successfully. Desktop collection and mobile page screenshots visually reviewed. Original gorilla asset preserved; no external production site or catalogue data changed. SVG artwork is local and requires no image CDN.
+
+## Neon reference implementation — 23 December 2026
+
+All 24 desktop/mobile experiment checks passed. The modal suite passed at desktop and mobile sizes, including Escape, focus return, iframe cleanup, filtering and reduced motion. Additional visual layouts checked at 1440, 1154, 900, 768, 390 and 360px: expected four/two/one-column layout, all artwork loaded, no horizontal overflow. Screenshot comparisons used the supplied reference designs; this is a coded interpretation, not a flattened reference screenshot. Original artist catalogue data and base gorilla asset remain unchanged.

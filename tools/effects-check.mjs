@@ -4,7 +4,7 @@ const browser=await chromium.launch();
 for(const width of [1440,390]){
  const page=await browser.newPage({viewport:{width,height:900}}),errors=[];
  page.on('pageerror',e=>errors.push(e.message));
- await page.goto('http://localhost:4187/');
+ await page.goto('http://127.0.0.1:4198/');
  await page.locator('.quick-preview').first().waitFor();
  assert.equal(await page.locator('.quick-preview').count(),12);
  await page.getByRole('button',{name:'Quick preview: After hours',exact:true}).click();

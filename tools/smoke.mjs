@@ -1,7 +1,7 @@
 import {chromium} from '@playwright/test';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
-const root=process.env.LAB_URL||'http://localhost:4187';
+const root=process.env.LAB_URL||'http://127.0.0.1:4198';
 const items=JSON.parse(await readFile('data/experiments.json','utf8'));
 await mkdir('test-results',{recursive:true});
 const browser=await chromium.launch({headless:true});

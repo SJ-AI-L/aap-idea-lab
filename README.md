@@ -7,10 +7,10 @@ Twelve independent static-web experiments in sound, motion and artist presence. 
 Requires Python 3. From the repository root:
 
 ```sh
-python3 -m http.server 4187
+python3 -m http.server 4198
 ```
 
-Open http://localhost:4187 . No build step, framework or production npm dependency. Serve from the origin root because modules and data use root-relative paths. Opening index.html directly via file:// will not work.
+Open http://127.0.0.1:4198 . No build step, framework or production npm dependency. Serve from the origin root because modules and data use root-relative paths. Opening index.html directly via file:// will not work.
 
 Each `/experiments/<name>/` has its own demo, entry module and integration README. Shared code is under `/assets/`; catalogue data is under `/data/`. Start with the gallery, use category filters, and open each demo. Audio starts only from a user gesture. Three.js is fetched only after choosing 3D; internet access is required for it and for Apple previews. Everything else works locally without remote dependencies.
 
@@ -48,3 +48,7 @@ Run `node tools/effects-check.mjs` with the local server running to check pop-up
 ## Studio visual direction
 
 The refined gallery uses a dark editorial system in `assets/studio.css`, with twelve original SVG study artworks under `assets/artwork/` (MIT). Compact card metadata, integrated preview actions, and matching standalone/modal styling keep the collection consistent. Original `assets/gorilla.svg` is preserved; all twelve experiment routes, streaming data, preview controls, export and synthesis remain available. This is still a concept lab, not final approved Aap branding.
+
+## Neon reference styling
+
+The selected neon design lives in `assets/neon.css`: black-green surfaces, soft illuminated borders, wave contours, and four desktop columns, two at tablet widths, one on small phones. `assets/neon-waves.svg` and `assets/gorilla-neon.svg` are original local SVG presentation assets (MIT); the original gorilla master is preserved. Navigation links go to working page sections; decorative account/search/notification controls from the references were not added. All study previews retain the existing audio and interactive demos.
