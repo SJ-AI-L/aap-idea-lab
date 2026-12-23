@@ -35,7 +35,7 @@ Start the local server first. Test dependencies are development-only. Automated 
 
 ## Assets and commercial integration
 
-All local art is original procedural SVG/Canvas; code and original art are MIT. No existing Aap site source, logo file, imagery or song files were copied. Three.js is MIT. Apple preview URLs are remotely streamed evaluation references; this repository does not grant music rights. Replace them with approved same-origin audio and approved final brand assets before commercial integration. Timed captions are original demo copy, not transcribed lyrics. No analytics, accounts, API keys or tracking.
+Original procedural SVG/Canvas art and code are MIT. The reference-matched gallery and gorilla use the user-supplied image under `assets/reference/`, whose rights remain with its owner; it is excluded from the MIT grant. Inter is locally hosted under SIL OFL (see `assets/fonts/OFL.txt`). No existing Aap site source, logo file, imagery or song files were copied. Three.js is MIT. Apple preview URLs are remotely streamed evaluation references; this repository does not grant music rights. Replace them with approved same-origin audio and approved final brand assets before commercial integration. Timed captions are original demo copy, not transcribed lyrics. No analytics, accounts, API keys or tracking.
 
 Audio pauses when the tab is hidden. Sticky playback persists across sections, not full page navigations. Reduced motion stops ongoing visual animation. Mobile limits canvas density and uses a flat record until 3D is explicitly requested. Preview availability and CORS depend on Apple. Repository is kept private by default while these are exploratory brand concepts.
 
@@ -51,8 +51,12 @@ The refined gallery uses a dark editorial system in `assets/studio.css`, with tw
 
 ## Neon reference styling
 
-The selected neon design lives in `assets/neon.css`: black-green surfaces, soft illuminated borders, wave contours, and four desktop columns, two at tablet widths, one on small phones. `assets/neon-waves.svg` and `assets/gorilla-neon.svg` are original local SVG presentation assets (MIT); the original gorilla master is preserved. Navigation links go to working page sections; decorative account/search/notification controls from the references were not added. All study previews retain the existing audio and interactive demos.
+The selected neon design lives in `assets/neon.css`: black-green surfaces, soft illuminated borders, wave contours, and four desktop columns, two at tablet widths, one on small phones. `assets/neon-waves.svg` and `assets/gorilla-neon.svg` are original local SVG presentation assets (MIT); the original gorilla master is preserved. Header search opens study search, the bell opens field notes, and the A avatar opens About. All study previews retain the existing audio and interactive demos.
 
 ## Dashboard reference match
 
 The final dashboard follows the supplied Neon Gorilla Music Lab Dashboard reference: compact header, 288px hero region, four study columns on desktop, and three rows of illuminated cards. Collection reveals the category filters; Search finds studies by name, category, description or slug. The bell opens the existing field notes and the A avatar opens an About dialog. Both search and About support Escape and return focus. The long editorial closing section is hidden in this dashboard presentation.
+
+## Exact reference artwork
+
+`assets/reference/neon-dashboard.png` is the supplied 1154×1363 reference, preserved without pixel edits. `assets/reference-art.js` uses SVG viewports to display just its artwork regions in responsive cards and gorilla demos. `assets/reference-match.css` matches the surrounding layout and typography. Card titles, metadata, links, search and preview controls remain live HTML; the website is not a single screenshot. The source image is fetched once and reused from browser cache. The hero has a shaped clip so source header controls are excluded. Original generated SVG studies remain in `assets/artwork/` as alternate assets.

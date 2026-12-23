@@ -31,3 +31,9 @@ All 24 desktop/mobile experiment checks passed. The modal suite passed at deskto
 ## Single-reference dashboard refinement
 
 Compared a rendered 1154×1363 screenshot against the selected dashboard reference. Study grid begins at approximately y334; twelve studies form three desktop rows. Verified 1154, 1440, 768, 390 and 360px layouts, artwork decoding, no horizontal overflow, searchable results, empty search, Escape dismissal and focus return, and About opening/closing. All 24 existing demo checks and the popup suite passed. Category-filter checks now open Collection before selecting a category.
+
+## Reference artwork integration
+
+The supplied reference image now supplies the decorative gorilla and all twelve study-art regions through SVG viewports. No source pixels were retouched. The live title, metadata, preview buttons, search, dialogs and experiments remain HTML/JavaScript. The hero clip excludes screenshot header controls. Inter fonts load locally under SIL OFL.
+
+Verified at 1154, 1440, 768, 390 and 360px: artwork/font loading, no page overflow, no card text/action overlap, search results and Escape/focus return. Desktop and phone renders visually inspected. All 24 demo checks and the popup suite passed, including the perspective control after switching its image to the reference gorilla.

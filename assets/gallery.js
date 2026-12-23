@@ -1,3 +1,4 @@
+import {referenceArtwork,referenceRatio} from './reference-art.js';
 const items = await fetch('/data/experiments.json').then(r => r.json());
 const filters = document.querySelector('.filters');
 const gallery = document.querySelector('#gallery');
@@ -6,8 +7,8 @@ function render(category) {
   gallery.innerHTML = selection.map(item => {
     const number = String(items.indexOf(item) + 1).padStart(2, '0');
     return `<a class="card" href="/experiments/${item.slug}/">
-      <div class="thumb" data-art="${item.slug}">
-        <img src="/assets/artwork/${item.slug}.svg" alt="" loading="lazy" width="800" height="500">
+      <div class="thumb" data-art="${item.slug}" style="--crop-ratio:${referenceRatio(item.slug)}">
+        ${referenceArtwork(item.slug)}
         <span class="num">STUDY ${number}</span><span class="thumb-open" aria-hidden="true">↗</span>
       </div>
       <div class="card-content"><div class="card-meta"><span>${item.category}</span><span class="difficulty"><i aria-hidden="true"></i>${item.difficulty} to add</span></div>

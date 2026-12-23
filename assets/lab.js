@@ -1,3 +1,4 @@
+import {referenceArtwork} from './reference-art.js';
 if(new URLSearchParams(location.search).has('embed')) document.body.classList.add('embed-view');
 const stage=document.querySelector('#stage'),status=document.querySelector('#status');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -9,7 +10,7 @@ function setupAudio(){if(audio)return;audio=new Audio();audio.crossOrigin='anony
 async function play(i=0){setupAudio();try{if(playingTrack===i&&!audio.paused){audio.pause();say('Paused');return false}if(playingTrack!==i){audio.src=tracks[i].preview;playingTrack=i}if(ctx)await ctx.resume();await audio.play();say(`${tracks[i].title} / Apple Music preview`);return true}catch{say('Audio could not start. Try again, or open the streaming link.');return false}}
 function playButton(i=0,parent=stage){let b=button('Play preview',async()=>{const on=await play(i);document.querySelectorAll('[data-play]').forEach(x=>{x.textContent='Play preview';x.setAttribute('aria-pressed','false')});b.textContent=on?'Pause preview':'Play preview';b.setAttribute('aria-pressed',String(on))},parent);b.dataset.play=i;b.setAttribute('aria-pressed','false');return b}
 function listenLink(i=0,parent=stage){parent.append(el('a',{href:tracks[i].url,target:'_blank',rel:'noopener'},`Open ${tracks[i].title} on Apple Music ↗`))}
-function portrait(){const img=el('img',{src:'/assets/gorilla.svg',alt:'Original angular gorilla illustration',class:'gorilla'});stage.append(img);return img}
+function portrait(){const img=el('div',{class:'gorilla reference-gorilla'});img.innerHTML=referenceArtwork('gorilla','Gorilla artwork from the selected Aap reference');stage.append(img);return img}
 function follow(target,factor=1){stage.addEventListener('pointermove',e=>{if(reduced.matches||e.pointerType==='touch')return;const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;target.style.transform=`perspective(700px) rotateY(${x*24*factor}deg) rotateX(${-y*16*factor}deg) translate(${x*14*factor}px,${y*10*factor}px)`});stage.addEventListener('pointerleave',()=>target.style.transform='');reduced.addEventListener('change',()=>target.style.transform='')}
 function animation(fn){let id;function run(t){if(!document.hidden&&!reduced.matches)fn(t);id=requestAnimationFrame(run)}id=requestAnimationFrame(run);addEventListener('pagehide',()=>cancelAnimationFrame(id),{once:true})}
 export async function mount(name){try{tracks=await fetch('/data/tracks.json').then(r=>r.json());await demos[name]()}catch(e){say('This experiment could not load. Please refresh or run from the local HTTP server.');console.error(e)}}

@@ -23,3 +23,7 @@ SOFTWARE.
 This license applies to original repository code and artwork only. It does not
 license Aap trademarks, artist recordings or remotely hosted Apple previews.
 Three.js has its own MIT license: https://github.com/mrdoob/three.js/blob/r170/LICENSE
+
+The supplied reference image under assets/reference/ is excluded from this MIT
+license. Rights remain with its respective owner. Inter fonts are distributed
+under SIL OFL 1.1; see assets/fonts/OFL.txt.

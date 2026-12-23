@@ -15,7 +15,7 @@ for(const viewport of [{width:1440,height:1000},{width:390,height:844}]){
  await page.screenshot({path:`test-results/gallery-${viewport.width}.png`,fullPage:true});
  for(const item of items){
   await page.goto(`${root}/experiments/${item.slug}/`);await page.waitForFunction(()=>document.querySelector('#stage').children.length>0);await page.waitForTimeout(150);
-  assert.ok(await page.locator('#stage').textContent()||await page.locator('#stage img, #stage canvas').count());
+  assert.ok(await page.locator('#stage').textContent()||await page.locator('#stage img, #stage canvas, #stage svg').count());
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`${item.slug} overflow ${viewport.width}`);
   if(item.slug==='presence'){await page.locator('#gaze').fill('15');assert.match(await page.locator('.gorilla').getAttribute('style'),/15deg/)}
   if(item.slug==='poster'){await page.locator('#poster-text').fill('VOEL DIT');const download=page.waitForEvent('download');await page.getByRole('button',{name:'Download poster PNG'}).click();assert.equal((await download).suggestedFilename(),'aap-lab-poster.png')}

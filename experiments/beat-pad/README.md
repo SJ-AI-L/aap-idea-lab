@@ -8,3 +8,5 @@ Mobile uses smaller canvases and reduced spectrum bars. Reduced motion disables 
 
 ## Licences
 Original code and procedural SVG: MIT (repository LICENSE). No copied live-site source or images. Three.js 0.170.0, vinyl only: MIT, https://github.com/mrdoob/three.js/blob/r170/LICENSE . System fonts, Canvas, CSS and Web Audio have no third-party asset dependency. Apple-hosted Aap previews are remotely streamed for evaluation; copyright remains with rightsholders. They are not bundled or commercially licensed by this repo. Replace them with owner-approved audio before commercial launch. No external models or photos.
+
+The reference-matched gorilla presentation uses the user-supplied `assets/reference/neon-dashboard.png` through `assets/reference-art.js`. Image rights remain with its owner and are not covered by MIT. The locally bundled Inter font is SIL OFL 1.1; see `assets/fonts/OFL.txt`. Preserve these assets when copying the shared runtime.
